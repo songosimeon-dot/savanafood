@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAVANA FOOD — Import cacao premium Cameroun & export épicerie sèche européenne. PME belge certifiée EUDR, Bio, Fairtrade. Commerce B2B Afrique–Europe.">
+    <meta name="keywords" content="cacao cameroun, import export, belgique, EUDR, épicerie africaine, B2B agroalimentaire">
+    <meta property="og:title" content="SAVANA FOOD — Commerce B2B Afrique–Europe">
+    <meta property="og:description" content="Import cacao Grade 1 Cameroun & export épicerie sèche européenne. Certifié EUDR 2026.">
+    <meta property="og:type" content="website">
+    <title>SAVANA FOOD — Commerce B2B Afrique–Europe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+        ============================================ */
+        :root {
+            --primary:        #8B4513;
+            --primary-dark:   #5C2E0A;
+            --primary-light:  #A0522D;
+            --accent:         #C8A96E;
+            --accent-light:   #E8D5A3;
+            --green:          #2D6A4F;
+            --green-light:    #52B788;
+            --dark:           #1A0A04;
+            --gray-dark:      #3D2B1F;
+            --gray:           #7A6055;
+            --gray-light:     #F5EDE8;
+            --border:         #E8D5C4;
+            --cream:          #FDF6EF;
+            --white:          #FFFFFF;
+            --font-title:     'Playfair Display', Georgia, serif;
+            --font-body:      'Inter', system-ui, sans-serif;
+            --shadow-sm:      0 2px 8px rgba(139,69,19,0.10);
+            --shadow:         0 4px 24px rgba(139,69,19,0.15);
+            --shadow-lg:      0 12px 48px rgba(139,69,19,0.20);
+            --transition:     all 0.3s cubic-bezier(0.4,0,0.2,1);
+            --radius:         16px;
+            --radius-sm:      10px;
+            --radius-lg:      24px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: var(--font-body); }
+        ul { list-style: none; }
+
+        /* ============================================
+           LOADER
+        ============================================ */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--primary-dark);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .loader-logo span { color: var(--accent); }
+
+        .loader-bar {
+            width: 220px;
+            height: 4px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .loader-bar-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--green-light));
+            border-radius: 50px;
+            transition: width 0.1s linear;
+        }
+
+        .loader-text {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           TOAST
+        ============================================ */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 99998;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            max-width: 380px;
+            border-left: 4px solid var(--green);
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.error { border-left-color: #EF4444; }
+        .toast-icon { font-size: 1.1rem; }
+        .toast-message { font-size: 0.85rem; font-weight: 500; flex: 1; }
+        .toast-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 0.9rem;
+            padding: 2px;
+            line-height: 1;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(120%); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0);    opacity: 1; }
+            to   { transform: translateX(120%); opacity: 0; }
+        }
+
+        /* ============================================
+           CONTAINER & LAYOUT
+        ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section { padding: 96px 0; }
+        .section-alt { background: var(--cream); }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--primary-dark);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-title span { color: var(--primary); }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 56px;
+            line-height: 1.8;
+        }
+
+        .text-center { text-align: center; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+        /* ============================================
+           BUTTONS
+        ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 20px rgba(139,69,19,0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(139,69,19,0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #B8903E);
+            color: var(--dark);
+            box-shadow: 0 4px 20px rgba(200,169,110,0.4);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(200,169,110,0.5);
+        }
+
+        /* ============================================
+           NAVBAR
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 5000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 24px rgba(139,69,19,0.12);
+            padding: 10px 0;
+        }
+
+        .navbar.scrolled .nav-link { color: var(--gray-dark); }
+        .navbar.scrolled .nav-link:hover { color: var(--primary); }
+        .navbar.scrolled .logo-name { color: var(--primary-dark); }
+        .navbar.scrolled .logo-name span { color: var(--primary); }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .logo-name {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .logo-name span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.88);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover { background: rgba(255,255,255,0.12); color: white; }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 8px;
+            min-width: 220px;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .nav-dropdown:hover .nav-dropdown-menu {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            color: var(--gray-dark);
+            transition: var(--transition);
+        }
+
+        .nav-dropdown-item:hover {
+            background: var(--cream);
+            color: var(--primary);
+        }
+
+        .nav-dropdown-item i {
+            width: 18px;
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled .hamburger span { background: var(--dark); }
+
+        /* ============================================
+           MOBILE MENU
+        ============================================ */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 5998;
+            backdrop-filter: blur(2px);
+        }
+
+        .mobile-overlay.open { display: block; }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100%;
+            background: white;
+            z-index: 5999;
+            padding: 28px 24px;
+            overflow-y: auto;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+        }
+
+        .mobile-menu.open { right: 0; }
+
+        .mobile-menu .nav-link {
+            color: var(--gray-dark);
+            display: block;
+            padding: 13px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+        }
+
+        .mobile-menu .nav-link:hover {
+            background: var(--cream);
+            color: var(--primary);
+        }
+
+        /* ============================================
+           TICKER
+        ============================================ */
+        .ticker {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            color: white;
+            overflow: hidden;
+            white-space: nowrap;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        .ticker-inner {
+            display: inline-flex;
+            animation: tickerScroll 40s linear infinite;
+            gap: 0;
+        }
+
+        .ticker:hover .ticker-inner { animation-play-state: paused; }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 40px;
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .ticker-item i { color: var(--accent); font-size: 0.65rem; }
+
+        @keyframes tickerScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ============================================
+           HERO
+        ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 680px;
+            max-height: 960px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.4s ease;
+        }
+
+        .hero-slide.active { opacity: 1; }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(26,10,4,0.82) 0%,
+                rgba(92,46,10,0.62) 50%,
+                rgba(45,106,79,0.38) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 780px;
+            padding-top: 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(200,169,110,0.18);
+            border: 1px solid rgba(200,169,110,0.4);
+            border-radius: 50px;
+            padding: 7px 16px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green-light);
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .hero-badge span {
+            font-size: 0.75rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .accent { color: var(--accent); }
+        .hero-title .green  { color: var(--green-light); }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            color: rgba(255,255,255,0.78);
+            line-height: 1.75;
+            max-width: 580px;
+            margin-bottom: 16px;
+        }
+
+        .hero-typing-wrap {
+            font-size: 1rem;
+            color: var(--accent-light);
+            margin-bottom: 36px;
+            min-height: 28px;
+            font-weight: 500;
+        }
+
+        .hero-typing-wrap::before {
+            content: '→ ';
+            opacity: 0.6;
+        }
+
+        #typingText {
+            border-right: 2px solid var(--accent);
+            padding-right: 3px;
+            animation: caretBlink 0.8s step-end infinite;
+        }
+
+        @keyframes caretBlink {
+            0%, 100% { border-color: var(--accent); }
+            50%       { border-color: transparent; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 52px;
+        }
+
+        .hero-stats {
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 28px;
+        }
+
+        .hero-stats-inner {
+            display: flex;
+            gap: 0;
+        }
+
+        .hero-stat {
+            flex: 1;
+            padding: 0 28px 0 0;
+            border-right: 1px solid rgba(255,255,255,0.12);
+            margin-right: 28px;
+        }
+
+        .hero-stat:last-child {
+            border-right: none;
+            margin-right: 0;
+        }
+
+        .hero-stat-number {
+            font-family: var(--font-title);
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.4;
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.45);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounceDown 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%       { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ============================================
+           STATS SECTION
+        ============================================ */
+        .stats-section {
+            padding: 56px 0;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 28px 20px;
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-number {
+            font-family: var(--font-title);
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-number .suffix { font-size: 1.4rem; }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* ============================================
+           SERVICES
+        ============================================ */
+        .service-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border: 1.5px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-light), var(--cream));
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .service-title {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .service-desc {
+            font-size: 0.84rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+        }
+
+        .service-list li i {
+            color: var(--green);
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           PRODUCTS
+        ============================================ */
+        .products-section { background: var(--cream); }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            background: white;
+            color: var(--gray);
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1.5px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .product-img {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img { transform: scale(1.06); }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-badge.green { background: var(--green); }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.82rem;
+            color: var(--gray);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-origin {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.77rem;
+            color: var(--gray);
+        }
+
+        .product-cta {
+            padding: 7px 16px;
+            background: var(--cream);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .product-cta:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ============================================
+           WHY CHOOSE US
+        ============================================ */
+        .why-us {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .why-us::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .why-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+        }
+
+        .why-card:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+        }
+
+        .why-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(200,169,110,0.2);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 18px;
+            color: var(--accent);
+        }
+
+        .why-title {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .why-desc {
+            font-size: 0.82rem;
+            opacity: 0.75;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           PROCESS
+        ============================================ */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 0;
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px 12px;
+        }
+
+        .process-num {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0 auto 16px;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .process-step:hover .process-num {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+
+        .process-icon {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .process-title {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .process-desc {
+            font-size: 0.78rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+        ============================================ */
+        .testimonials-section { background: var(--cream); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            border: 1.5px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-family: var(--font-title);
+            font-size: 5rem;
+            color: var(--accent-light);
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent-light);
+        }
+
+        .testimonial-stars {
+            color: #F59E0B;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 0.87rem;
+            color: var(--gray-dark);
+            line-height: 1.75;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-light);
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .testimonial-role {
+            font-size: 0.76rem;
+            color: var(--gray);
+        }
+
+        .testimonial-flag {
+            margin-left: auto;
+            font-size: 1.3rem;
+        }
+
+        /* ============================================
+           CERTIFICATIONS
+        ============================================ */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px 20px;
+            text-align: center;
+            border: 1.5px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .cert-emoji {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .cert-name {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .cert-desc {
+            font-size: 0.76rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           FAQ
+        ============================================ */
+        .faq-list {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.open {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            gap: 16px;
+        }
+
+        .faq-question:hover { color: var(--primary); }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .faq-item.open .faq-icon {
+            background: var(--primary);
+            color: white;
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            font-size: 0.86rem;
+            color: var(--gray);
+            line-height: 1.75;
+            padding: 0 24px;
+        }
+
+        .faq-answer.open {
+            max-height: 300px;
+            padding: 0 24px 20px;
+        }
+
+        /* ============================================
+           BLOG
+        ============================================ */
+        .blog-section { background: var(--cream); }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1.5px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .blog-img {
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .blog-img img { transform: scale(1.06); }
+
+        .blog-body { padding: 22px; }
+
+        .blog-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            background: var(--cream);
+            padding: 4px 10px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .blog-title {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .blog-excerpt {
+            font-size: 0.8rem;
+            color: var(--gray);
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .blog-read-more {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        /* ============================================
+           CONTACT
+        ============================================ */
+        .contact-section { background: white; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .contact-info-box {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
+            color: white;
+        }
+
+        .contact-info-title {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .contact-info-sub {
+            font-size: 0.84rem;
+            opacity: 0.7;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .contact-item-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.6;
+            margin-bottom: 3px;
+        }
+
+        .contact-item-value {
+            font-size: 0.88rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .contact-item-value a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item-value a:hover { color: var(--accent); }
+
+        .contact-offices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .contact-office {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .contact-office-flag { font-size: 1.2rem; margin-bottom: 6px; }
+
+        .contact-office-city {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+        }
+
+        .contact-office-detail {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 1.5px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-title {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 0.82rem;
+            color: var(--gray);
+            margin-bottom: 28px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            color: var(--dark);
+            outline: none;
+            background: white;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139,69,19,0.08);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        /* ============================================
+           NEWSLETTER
+        ============================================ */
+        .newsletter-section {
+            padding: 72px 0;
+            background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+            color: white;
+        }
+
+        .newsletter-inner {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-text { flex: 1; min-width: 280px; }
+
+        .newsletter-title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .newsletter-sub {
+            font-size: 0.85rem;
+            opacity: 0.65;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .newsletter-form input {
+            padding: 13px 20px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            width: 280px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+
+        .newsletter-form input:focus {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 72px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .footer-brand-desc {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+            max-width: 280px;
+            margin: 14px 0 22px;
+        }
+
+        .footer-col-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.55);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover { color: var(--accent); padding-left: 4px; }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .footer-social {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-social:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-certif {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .footer-certif-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .footer-certif-item i { color: var(--accent); }
+
+        .footer-bottom {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            font-size: 0.76rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-copy a { color: var(--accent); }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal-links a {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.35);
+            transition: var(--transition);
+        }
+
+        .footer-legal-links a:hover { color: var(--accent); }
+
+        /* ============================================
+           MODAL
+        ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(6px);
+            z-index: 9000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 44px;
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+            animation: modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.88) translateY(20px); opacity: 0; }
+            to   { transform: scale(1)    translateY(0);    opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            background: var(--cream);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover { background: var(--primary); color: white; }
+
+        /* ============================================
+           COOKIE BANNER
+        ============================================ */
+        .cookie-banner {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px 28px;
+            box-shadow: var(--shadow-lg);
+            z-index: 8900;
+            max-width: 580px;
+            width: calc(100% - 48px);
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border);
+        }
+
+        .cookie-banner.show { display: flex; }
+
+        /* ============================================
+           FLOATING BUTTONS
+        ============================================ */
+        .btn-whatsapp {
+            position: fixed;
+            bottom: 90px;
+            right: 28px;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+            z-index: 7000;
+            transition: var(--transition);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.1);
+            animation: none;
+            box-shadow: 0 8px 32px rgba(37,211,102,0.55);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+            50%       { box-shadow: 0 4px 32px rgba(37,211,102,0.7); }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            z-index: 7001;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: var(--transition);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* ============================================
+           REVEAL ANIMATIONS
+        ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .grid-4, .stats-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .process-steps { grid-template-columns: repeat(3, 1fr); }
+            .process-steps::before { display: none; }
+            .nav-links, .nav-cta .btn-outline { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 72px 0; }
+            .grid-2, .grid-3, .testimonials-grid, .blog-grid,
+            .tab-content.active { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .newsletter-inner { flex-direction: column; }
+            .newsletter-form { flex-direction: column; width: 100%; }
+            .newsletter-form input { width: 100%; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.4rem; }
+            .hero-stats-inner { flex-wrap: wrap; }
+            .hero-stat { flex: 0 0 45%; border-right: none; margin-right: 0; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 14px; }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid, .cert-grid, .process-steps { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2rem; }
+            .hero-buttons { flex-direction: column; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
+            .contact-offices { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">SAVANA <span>FOOD</span></div>
+    <div class="loader-bar"><div class="loader-bar-inner" id="loaderBar"></div></div>
+    <p class="loader-text">Chargement...</p>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobile()"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id
+="mobileMenu">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+        <div style="font-family:var(--font-title); color:var(--primary-dark); font-size:1.25rem; font-weight:800;">SAVANA <span style="color:var(--primary);">FOOD</span></div>
+        <button onclick="toggleMobile()" style="background:var(--gray-light); border:none; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; color:var(--gray); display:flex; align-items:center; justify-content:center;">✕</button>
+    </div>
+    <nav>
+        <a href="#accueil"   class="nav-link" onclick="toggleMobile()">🏠 Accueil</a>
+        <a href="#services"  class="nav-link" onclick="toggleMobile()">⚙️ Services</a>
+        <a href="#produits"  class="nav-link" onclick="toggleMobile()">📦 Produits</a>
+        <a href="#processus" class="nav-link" onclick="toggleMobile()">🔄 Processus</a>
+        <a href="#about"     class="nav-link" onclick="toggleMobile()">🌿 À propos</a>
+        <a href="#blog"      class="nav-link" onclick="toggleMobile()">📰 Actualités</a>
+        <a href="#contact"   class="nav-link" onclick="toggleMobile()">📬 Contact</a>
+    </nav>
+    <div style="margin-top:28px; padding-top:24px; border-top:1px solid var(--border);">
+        <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;" onclick="toggleMobile()">
+            <i class="fas fa-rocket"></i> Demander un devis
+        </a>
+    </div>
+</div>
+
+<!-- ============================================
+     NAVBAR
+============================================ -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <div class="nav-inner">
+            <a href="#accueil" class="logo">
+                <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+                <div class="logo-name">SAVANA <span>FOOD</span></div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#accueil"   class="nav-link">Accueil</a></li>
+                <li><a href="#services"  class="nav-link">Services</a></li>
+                <li class="nav-dropdown">
+                    <a href="#produits" class="nav-link">
+                        Produits <i class="fas fa-chevron-down" style="font-size:0.65rem; margin-left:3px;"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#produits" class="nav-dropdown-item">
+                            <i class="fas fa-seedling"></i> Cacao Cameroun
+                        </a>
+                        <a href="#produits" class="nav-dropdown-item">
+                            <i class="fas fa-box-open"></i> Épicerie Sèche
+                        </a>
+                        <a href="#produits" class="nav-dropdown-item">
+                            <i class="fas fa-leaf"></i> Bio & Fairtrade
+                        </a>
+                        <a href="#" onclick="openModal('catalogueModal'); return false;" class="nav-dropdown-item">
+                            <i class="fas fa-file-pdf"></i> Télécharger Catalogue
+                        </a>
+                    </div>
+                </li>
+                <li><a href="#processus" class="nav-link">Processus</a></li>
+                <li><a href="#about"     class="nav-link">À propos</a></li>
+                <li><a href="#blog"      class="nav-link">Actualités</a></li>
+                <li><a href="#contact"   class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="tel:+3200000000" class="btn btn-outline" style="font-size:0.8rem; padding:9px 18px;">
+                    <i class="fas fa-phone"></i> Appeler
+                </a>
+                <a href="#contact" class="btn btn-primary" style="font-size:0.8rem; padding:9px 20px;">
+                    <i class="fas fa-rocket"></i> Devis gratuit
+                </a>
+            </div>
+
+            <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================
+     TICKER
+============================================ -->
+<div class="ticker">
+    <div class="ticker-inner" id="tickerInner">
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Cacao Cameroun Grade 1 — Disponible immédiatement</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> EUDR Compliant — Certification 2026</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Livraison Port d'Anvers — 21 jours ouvrables</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Exportation Afrique — Épicerie sèche européenne</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Commande minimum 5 tonnes — Prix compétitifs</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Certifié Bio & Commerce Équitable disponible</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Cacao Cameroun Grade 1 — Disponible immédiatement</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> EUDR Compliant — Certification 2026</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Livraison Port d'Anvers — 21 jours ouvrables</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Exportation Afrique — Épicerie sèche européenne</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Commande minimum 5 tonnes — Prix compétitifs</div>
+        <div class="ticker-item"><i class="fas fa-circle-check"></i> Certifié Bio & Commerce Équitable disponible</div>
+    </div>
+</div>
+
+<!-- ============================================
+     HERO
+============================================ -->
+<section class="hero" id="accueil">
+    <div class="hero-slides">
+        <div class="hero-slide active">
+            <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=1400&q=80" alt="Plantation de cacao Cameroun" loading="eager">
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400&q=80" alt="Chocolat artisanal" loading="lazy">
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1400&q=80" alt="Commerce international" loading="lazy">
+        </div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                <span>PME Belge · Commerce B2B Afrique–Europe · Certifié EUDR 2026</span>
+            </div>
+
+            <h1 class="hero-title">
+                Import–Export<br>
+                <span class="accent">Premium</span> de<br>
+                <span class="green" id="typingText">Cacao Camerounais</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                SAVANA FOOD connecte les meilleures coopératives cacaoyères du Cameroun aux chocolatiers et industriels européens. Qualité certifiée, traçabilité totale, conformité EUDR garantie.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Demander un devis
+                </a>
+                <a href="#" onclick="openModal('catalogueModal'); return false;" class="btn btn-outline">
+                    <i class="fas fa-file-pdf"></i> Catalogue PDF
+                </a>
+                <a href="#processus" class="btn btn-accent">
+                    <i class="fas fa-play-circle"></i> Comment ça marche
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stats-inner">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number"><span class="counter" data-target="150">0</span>+</div>
+                        <div class="hero-stat-label">Tonnes exportées/an</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number"><span class="counter" data-target="40">0</span>+</div>
+                        <div class="hero-stat-label">Clients B2B actifs</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number"><span class="counter" data-target="12">0</span></div>
+                        <div class="hero-stat-label">Pays desservis</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number"><span class="counter" data-target="98">0</span>%</div>
+                        <div class="hero-stat-label">Satisfaction client</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Nav Dots -->
+    <div style="position:absolute; bottom:32px; right:32px; display:flex; gap:8px; z-index:10;">
+        <button onclick="goToSlide(0)" class="hero-dot active" aria-label="Slide 1"></button>
+        <button onclick="goToSlide(1)" class="hero-dot" aria-label="Slide 2"></button>
+        <button onclick="goToSlide(2)" class="hero-dot" aria-label="Slide 3"></button>
+    </div>
+</section>
+
+<style>
+.hero-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.6);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.hero-dot.active { background: white; border-color: white; }
+</style>
+
+<!-- ============================================
+     CERTIFICATIONS BAR
+============================================ -->
+<div style="background:white; border-bottom:1px solid var(--border); padding:22px 0;">
+    <div class="container">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+            <p style="font-size:0.75rem; color:var(--gray); font-weight:600; text-transform:uppercase; letter-spacing:1.5px;">Nos certifications</p>
+            <div style="display:flex; align-items:center; gap:32px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px; color:var(--green);">
+                    <i class="fas fa-leaf" style="font-size:1.1rem;"></i>
+                    <span style="font-size:0.78rem; font-weight:700;">Agriculture Bio</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; color:var(--primary);">
+                    <i class="fas fa-handshake" style="font-size:1.1rem;"></i>
+                    <span style="font-size:0.78rem; font-weight:700;">Fairtrade</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; color:#1565C0;">
+                    <i class="fas fa-shield-halved" style="font-size:1.1rem;"></i>
+                    <span style="font-size:0.78rem; font-weight:700;">EUDR 2026</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; color:#6A1B9A;">
+                    <i class="fas fa-award" style="font-size:1.1rem;"></i>
+                    <span style="font-size:0.78rem; font-weight:700;">ISO 22000</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; color:#E65100;">
+                    <i class="fas fa-building" style="font-size:1.1rem;"></i>
+                    <span style="font-size:0.78rem; font-weight:700;">BCE Belgique</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SERVICES
+============================================ -->
+<section class="section section-alt" id="services">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Ce que nous faisons</span>
+            <h2 class="section-title">Nos <span>Services B2B</span></h2>
+            <p class="section-subtitle">De l'approvisionnement à la livraison finale, nous gérons chaque étape pour vous offrir une expérience sans friction.</p>
+        </div>
+
+        <div class="services-tabs" style="display:flex; justify-content:center; gap:12px; margin-bottom:48px; flex-wrap:wrap;">
+            <button class="tab-btn active" onclick="switchTab('import', this)">
+                <i class="fas fa-ship"></i> Import Cacao
+            </button>
+            <button class="tab-btn" onclick="switchTab('export', this)">
+                <i class="fas fa-plane"></i> Export Épicerie
+            </button>
+            <button class="tab-btn" onclick="switchTab('conseil', this)">
+                <i class="fas fa-chart-line"></i> Conseil & Sourcing
+            </button>
+        </div>
+
+        <div id="tab-import" class="tab-content active">
+            <div class="grid-3 reveal">
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">🌱</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Sourcing Direct</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Relations directes avec 8 coopératives certifiées au Cameroun. Zéro intermédiaire, prix justes, traçabilité parcelle par parcelle.</p>
+                </div>
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">🔬</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Contrôle Qualité</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Analyse en laboratoire certifié : taux d'humidité, teneurs en acides gras, absence de mycotoxines. Certificat d'analyse joint à chaque lot.</p>
+                </div>
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">🚢</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Logistique Complète</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Gestion FOB, CIF, DDP. Conteneurs 20' et 40'. Transit via port de Douala → Anvers. Assurance cargo et dédouanement inclus.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-export" class="tab-content">
+            <div class="grid-3 reveal">
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">🛒</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Sélection Produits</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">500+ références d'épicerie sèche européenne : pâtes, riz, conserves, condiments, farines. Marques nationales et MDD disponibles.</p>
+                </div>
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">📦</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Conditionnement</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Palettisation, étiquetage multilingue, adaptation réglementaire douanière. Emballage adapté aux marchés subsahariens.</p>
+                </div>
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">✈️</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Livraison Afrique</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Livraison vers Cameroun, Côte d'Ivoire, Sénégal, RDC, Gabon et 8 autres pays. Délai garanti 30 jours ouvrables.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-conseil" class="tab-content">
+            <div class="grid-3 reveal">
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">📊</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Analyse de Marché</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Études de marché personnalisées sur les tendances cacao, prix spot LME, opportunités d'approvisionnement en Afrique centrale.</p>
+                </div>
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">⚖️</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Conformité EUDR</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Accompagnement complet pour la conformité au règlement européen sur la déforestation. Due diligence, cartographie GPS, déclarations officielles.</p>
+                </div>
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow)'" onmouseleave="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    <div style="width:56px; height:56px; background:linear-gradient(135deg,var(--cream),var(--accent-light)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;">🤝</div>
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--dark);">Partenariats Durables</h3>
+                    <p style="font-size:0.83rem; color:var(--gray); line-height:1.75;">Mise en relation avec des coopératives fiables, contrats pluriannuels sécurisés, programme de préfinancement des récoltes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     STATS
+============================================ -->
+<div style="background:linear-gradient(135deg, var(--primary-dark), var(--primary)); padding:72px 0;">
+    <div class="container">
+        <div class="grid-4 stats-grid">
+            <div style="text-align:center; color:white;" class="reveal">
+                <div style="font-family:var(--font-title); font-size:2.6rem; font-weight:800; color:var(--accent); line-height:1;">
+                    <span class="counter" data-target="150">0</span><span>+</span>
+                </div>
+                <div style="font-size:0.8rem; opacity:0.7; margin-top:6px; text-transform:uppercase; letter-spacing:1px;">Tonnes/an</div>
+            </div>
+            <div style="text-align:center; color:white;" class="reveal">
+                <div style="font-family:var(--font-title); font-size:2.6rem; font-weight:800; color:var(--accent); line-height:1;">
+                    <span class="counter" data-target="8">0</span>
+                </div>
+                <div style="font-size:0.8rem; opacity:0.7; margin-top:6px; text-transform:uppercase; letter-spacing:1px;">Coopératives partenaires</div>
+            </div>
+            <div style="text-align:center; color:white;" class="reveal">
+                <div style="font-family:var(--font-title); font-size:2.6rem; font-weight:800; color:var(--accent); line-height:1;">
+                    <span class="counter" data-target="12">0</span>
+                </div>
+                <div style="font-size:0.8rem; opacity:0.7; margin-top:6px; text-transform:uppercase; letter-spacing:1px;">Pays desservis</div>
+            </div>
+            <div style="text-align:center; color:white;" class="reveal">
+                <div style="font-family:var(--font-title); font-size:2.6rem; font-weight:800; color:var(--accent); line-height:1;">
+                    <span class="counter" data-target="98">0</span><span>%</span>
+                </div>
+                <div style="font-size:0.8rem; opacity:0.7; margin-top:6px; text-transform:uppercase; letter-spacing:1px;">Satisfaction client</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     PRODUITS
+============================================ -->
+<section class="section" id="produits">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Notre Catalogue</span>
+            <h2 class="section-title">Nos <span>Produits Phares</span></h2>
+            <p class="section-subtitle">Sélection rigoureuse des meilleurs produits pour vos besoins import–export B2B.</p>
+        </div>
+
+        <div class="grid-3 reveal">
+            <!-- Produit 1 -->
+            <div style="background:white; border-radius:var(--radius-lg); overflow:hidden; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.transform='translateY(-6px)'; this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='transparent'" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='var(--border)'">
+                <div style="position:relative; height:200px; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80" alt="Cacao Grade 1" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;" onmouseenter="this.style.transform='scale(1.08)'" onmouseleave="this.style.transform='scale(1)'">
+                    <div style="position:absolute; top:12px; left:12px; background:var(--green); color:white; font-size:0.68rem; font-weight:700; padding:4px 10px; border-radius:50px; text-transform:uppercase;">Grade 1</div>
+                    <div style="position:absolute; top:12px; right:12px; background:white; color:var(--primary); font-size:0.68rem; font-weight:700; padding:4px 10px; border-radius:50px;">EUDR ✓</div>
+                </div>
+                <div style="padding:24px;">
+                    <h3 style="font-family:var(--font-title); font-size:1.05rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Fèves de Cacao Cameroun</h3>
+                    <p style="font-size:0.8rem; color:var(--gray); line-height:1.7; margin-bottom:16px;">Variété Forastero & Trinitario. Fermentation contrôlée 6 jours. Humidité ≤7.5%. Parfait pour chocolaterie haut de gamme.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--border);">
+                        <span style="font-size:0.75rem; color:var(--gray);"><i class="fas fa-box" style="margin-right:4px;"></i>Min. 5 tonnes</span>
+                        <a href="#contact" class="btn btn-primary" style="padding:8px 16px; font-size:0.76rem;">Demander prix</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div style="background:white; border-radius:var(--radius-lg); overflow:hidden; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.transform='translateY(-6px)'; this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='transparent'" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='var(--border)'">
+                <div style="position:relative; height:200px; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1621955964441-c173e01c135b?w=600&q=80" alt="Beurre de Cacao" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;" onmouseenter="this.style.transform='scale(1.08)'" onmouseleave="this.style.transform='scale(1)'">
+                    <div style="position:absolute; top:12px; left:12px; background:var(--primary); color:white; font-size:0.68rem; font-weight:700; padding:4px 10px; border-radius:50px; text-transform:uppercase;">Bio</div>
+                </div>
+                <div style="padding:24px;">
+                    <h3 style="font-family:var(--font-title); font-size:1.05rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Beurre de Cacao Naturel</h3>
+                    <p style="font-size:0.8rem; color:var(--gray); line-height:1.7; margin-bottom:16px;">Extraction à froid, sans déodorisation. Certifié Bio UE. Idéal cosmétique & confiserie. Conditionnement en blocs de 25kg.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--border);">
+                        <span style="font-size:0.75rem; color:var(--gray);"><i class="fas fa-box" style="margin-right:4px;"></i>Min. 500 kg</span>
+                        <a href="#contact" class="btn btn-primary" style="padding:8px 16px; font-size:0.76rem;">Demander prix</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div style="background:white; border-radius:var(--radius-lg); overflow:hidden; border:1.5px solid var(--border); transition:var(--transition);" onmouseenter="this.style.transform='translateY(-6px)'; this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='transparent'" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='var(--border)'">
+                <div style="position:relative; height:200px; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80" alt="Épicerie Sèche" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease;" onmouseenter="this.style.transform='scale(1.08)'" onmouseleave="this.style.transform='scale(1)'">
+                    <div style="position:absolute; top:12px; left:12px; background:#1565C0; color:white; font-size:0.68rem; font-weight:700; padding:4px 10px; border-radius:50px; text-transform:uppercase;">500+ Réf.</div>
+                </div>
+                <div style="padding:24px;">
+                    <h3 style="font-family:var(--font-title); font-size:1.05rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Épicerie Sèche Européenne</h3>
+                    <p style="font-size:0.8rem; color:var(--gray); line-height:1.7; margin-bottom:16px;">Pâtes, riz, conserves, farines, condiments, sucre. Marques nationales & MDD. Export vers Afrique subsaharienne.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--border);">
+                        <span style="font-size:0.75rem; color:var(--gray);"><i class="fas fa-box" style="margin-right:4px;"></i>Min. 1 palette</span>
+                        <a href="#contact" class="btn btn-primary" style="padding:8px 16px; font-size:0.76rem;">Demander prix</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+            <a href="#" onclick="openModal('catalogueModal'); return false;" class="btn btn-accent">
+                <i class="fas fa-file-pdf"></i> Télécharger le catalogue complet
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     PROCESSUS
+============================================ -->
+<section class="section section-alt" id="processus">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Notre Processus</span>
+            <h2 class="section-title">Comment ça marche <span>en 5 étapes</span></h2>
+            <p class="section-subtitle">Un processus éprouvé qui garantit qualité, conformité et ponctualité pour chaque transaction B2B.</p>
+        </div>
+
+        <div class="process-steps" style="display:grid; grid-template-columns:repeat(5,1fr); gap:20px; position:relative; margin-top:48px;">
+            <div style="position:absolute; top:36px; left:10%; right:10%; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); z-index:0; border-radius:2px;"></div>
+
+            <div class="reveal" style="text-align:center; position:relative; z-index:1;">
+                <div style="width:72px; height:72px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 16px; box-shadow:0 6px 24px rgba(139,69,19,0.35); color:white; border:4px solid white;">1</div>
+                <h4 style="font-family:var(--font-title); font-size:0.9rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Demande de devis</h4>
+                <p style="font-size:0.76rem; color:var(--gray); line-height:1.65;">Remplissez le formulaire avec vos volumes et incoterms souhaités.</p>
+            </div>
+
+            <div class="reveal" style="text-align:center; position:relative; z-index:1;">
+                <div style="width:72px; height:72px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 16px; box-shadow:0 6px 24px rgba(139,69,19,0.35); color:white; border:4px solid white;">2</div>
+                <h4 style="font-family:var(--font-title); font-size:0.9rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Offre personnalisée</h4>
+                <p style="font-size:0.76rem; color:var(--gray); line-height:1.65;">Réponse sous 48h avec prix, disponibilité et conditions de livraison.</p>
+            </div>
+
+            <div class="reveal" style="text-align:center; position:relative; z-index:1;">
+                <div style="width:72px; height:72px; background:linear-gradient(135deg,var(--accent),#B8903E); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 16px; box-shadow:0 6px 24px rgba(200,169,110,0.45); color:white; border:4px solid white;">3</div>
+                <h4 style="font-family:var(--font-title); font-size:0.9rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Signature contrat</h4>
+                <p style="font-size:0.76rem; color:var(--gray); line-height:1.65;">Contrat B2B sécurisé, conditions de paiement flexibles (LC, virement).</p>
+            </div>
+
+            <div class="reveal" style="text-align:center; position:relative; z-index:1;">
+                <div style="width:72px; height:72px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 16px; box-shadow:0 6px 24px rgba(139,69,19,0.35); color:white; border:4px solid white;">4</div>
+                <h4 style="font-family:var(--font-title); font-size:0.9rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Contrôle & Expédition</h4>
+                <p style="font-size:0.76rem; color:var(--gray); line-height:1.65;">Inspection tierce partie, chargement supervisé, documents douaniers complets.</p>
+            </div>
+
+            <div class="reveal" style="text-align:center; position:relative; z-index:1;">
+                <div style="width:72px; height:72px; background:linear-gradient(135deg,var(--green),var(--green-light)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 16px; box-shadow:0 6px 24px rgba(45,106,79,0.35); color:white; border:4px solid white;">5</div>
+                <h4 style="font-family:var(--font-title); font-size:0.9rem; font-weight:700; margin-bottom:8px; color:var(--dark);">Livraison & Suivi</h4>
+                <p style="font-size:0.76rem; color:var(--gray); line-height:1.65;">Tracking en temps réel, livraison confirmée, service après-vente dédié.</p>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:52px;">
+            <a href="#contact" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Démarrer maintenant
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     À PROPOS
+============================================ -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="grid-2" style="align-items:center; gap:64px;">
+            <div class="reveal">
+                <span class="section-tag">Notre Histoire</span>
+                <h2 class="section-title" style="text-align:left;">
+                    Une PME belge au cœur<br>du <span>commerce équitable</span>
+                </h2>
+                <p style="font-size:0.88rem; color:var(--gray); line-height:1.85; margin-bottom:20px;">
+                    Fondée à Bruxelles, SAVANA FOOD est née d'une conviction profonde : le commerce agroalimentaire entre l'Afrique et l'Europe peut être <strong style="color:var(--primary);">juste, transparent et mutuellement bénéfique</strong>. Nous avons construit des relations directes avec les coopératives cacaoyères du Cameroun, en court-circuitant les intermédiaires.
+                </p>
+                <p style="font-size:0.88rem; color:var(--gray); line-height:1.85; margin-bottom:32px;">
+                    Notre double mission : importer le meilleur cacao camerounais vers les chocolatiers européens, et exporter les produits d'épicerie sèche européens vers la diaspora africaine et les distributeurs subsahariens.
+                </p>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px;">
+                    <div style="background:var(--cream); border-radius:12px; padding:18px; border:1px solid var(--border);">
+                        <div style="font-family:var(--font-title); font-size:1.8rem; font-weight:800; color:var(--primary);">2019</div>
+                        <div style="font-size:0.76rem; color:var(--gray); margin-top:2px;">Année de création</div>
+                    </div>
+                    <div style="background:var(--cream); border-radius:12px; padding:18px; border:1px solid var(--border);">
+                        <div style="font-family:var(--font-title); font-size:1.8rem; font-weight:800; color:var(--primary);">🇧🇪</div>
+                        <div style="font-size:0.76rem; color:var(--gray); margin-top:2px;">Siège à Bruxelles, Belgique</div>
+                    </div>
+                    <div style="background:var(--cream); border-radius:12px; padding:18px; border:1px solid var(--border);">
+                        <div style="font-family:var(--font-title); font-size:1.8rem; font-weight:800; color:var(--green);">3</div>
+                        <div style="font-size:0.76rem; color:var(--gray); margin-top:2px;">Certifications actives</div>
+                    </div>
+                    <div style="background:var(--cream); border-radius:12px; padding:18px; border:1px solid var(--border);">
+                        <div style="font-family:var(--font-title); font-size:1.8rem; font-weight:800; color:var(--accent);">€2M+</div>
+                        <div style="font-size:0.76rem; color:var(--gray); margin-top:2px;">Volume annuel échangé</div>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-handshake"></i> Devenir partenaire
+                </a>
+            </div>
+
+            <div class="reveal">
+                <div style="position:relative;">
+                    <img src="https://images.unsplash.com/photo-1543076659-9380e8b7a7f2?w=700&q=80" alt="Coopérative cacao Cameroun" style="border-radius:var(--radius-lg); width:100%; height:420px; object-fit:cover; box-shadow:var(--shadow-lg);">
+                    <div style="position:absolute; bottom:-24px; right:-20px; background:white; border-radius:var(--radius); padding:20px 24px; box-shadow:var(--shadow-lg); border:1px solid var(--border);">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div style="width:44px; height:44px; background:var(--green); border-radius:10px; display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem;">🌱</div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.88rem; color:var(--dark);">Impact Social</div>
+                                <div style="font-size:0.75rem; color:var(--gray);">+2 000 familles soutenues</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     TÉMOIGNAGES
+============================================ -->
+<section class="section section-alt" id="temoignages">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Ils nous font confiance</span>
+            <h2 class="section-title">Ce que disent <span>nos clients</span></h2>
+        </div>
+
+        <div class="grid-3 reveal" style="margin-top:16px;">
+            <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); position:relative;">
+                <div style="color:var(--accent); font-size:2.5rem; line-height:1; margin-bottom:12px; font-family:Georgia; opacity:0.5;">"</div>
+                <p style="font-size:0.85rem; color:var(--gray-dark); line-height:1.8; margin-bottom:24px; font-style:italic;">"Partenaire de confiance depuis 3 ans. La qualité du cacao camerounais de SAVANA FOOD est irréprochable, et la conformité EUDR nous évite tous les problèmes douaniers. Je recommande vivement."</p>
+                <div style="display:flex; align-items:center; gap:12px; padding-top:18px; border-top:1px solid var(--border);">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80" alt="Pierre Dubois" style="width:46px; height:46px; border-radius:50%; object-fit:cover;">
+                    <div>
+                        <div style="font-weight:700; font-size:0.85rem; color:var(--dark);">Pierre Dubois</div>
+                        <div style="font-size:0.75rem; color:var(--gray);">Directeur, Chocolaterie Artisane Bruges 🇧🇪</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); position:relative;">
+                <div style="color:var(--accent); font-size:2.5rem; line-height:1; margin-bottom:12px; font-family:Georgia; opacity:0.5;">"</div>
+                <p style="font-size:0.85rem; color:var(--gray-dark); line-height:1.8; margin-bottom:24px; font-style:italic;">"Nous importons les produits secs européens de SAVANA FOOD pour nos 12 supermarchés à Douala. Qualité constante, prix compétitifs, et la documentation douanière est toujours parfaite."</p>
+                <div style="display:flex; align-items:center; gap:12px; padding-top:18px; border-top:1px solid var(--border);">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Jean-Paul Mballa" style="width:46px; height:46px; border-radius:50%; object-fit:cover;">
+                    <div>
+                        <div style="font-weight:700; font-size:0.85rem; color:var(--dark);">Jean-Paul Mballa</div>
+                        <div style="font-size:0.75rem; color:var(--gray);">CEO, Groupe Mballa Distribution 🇨🇲</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); position:relative;">
+                <div style="color:var(--accent); font-size:2.5rem; line-height:1; margin-bottom:12px; font-family:Georgia; opacity:0.5;">"</div>
+                <p style="font-size:0.85rem; color:var(--gray-dark); line-height:1.8; margin-bottom:24px; font-style:italic;">"La traçabilité GPS parcelle par parcelle et les certificats d'analyse joints à chaque lot nous ont permis de répondre aux exigences de nos acheteurs grande distribution sans aucun problème."</p>
+                <div style="display:flex; align-items:center; gap:12px; padding-top:18px; border-top:1px solid var(--border);">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Sophie Vandenberg" style="width:46px; height:46px; border-radius:50%; object-fit:cover;">
+                    <div>
+                        <div style="font-weight:700; font-size:0.85rem; color:var(--dark);">Sophie Vandenberg</div>
+                        <div style="font-size:0.75rem; color:var(--gray);">Acheteuse Senior, Barry Callebaut 🇳🇱</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     FAQ
+============================================ -->
+<section class="section" id="faq">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Questions Fréquentes</span>
+            <h2 class="section-title">Tout ce que vous <span>devez savoir</span></h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item" id="faq1">
+                <button class="faq-question" onclick="toggleFaq('faq1')">
+                    Quelle est la commande minimum pour le cacao ?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    La commande minimum est de <strong>5 tonnes métriques</strong> pour les fèves de cacao, ce qui correspond à environ 1/4 de conteneur 20 pieds. Pour les petits volumes (500kg–5t), nous proposons un service de groupage avec des délais légèrement plus longs.
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq2">
+                <button class="faq-question" onclick="toggleFaq('faq2')">
+                    Quels incoterms proposez-vous ?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Nous travaillons avec les principaux incoterms : <strong>FOB Douala, CFR Anvers, CIF Anvers, DDP destination</strong>. Nous conseillons généralement le CIF pour les nouveaux clients, puis le FOB pour les partenaires établis qui ont leur propre transitaire.
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq3">
+                <button class="faq-question" onclick="toggleFaq('faq3')">
+                    Comment garantissez-vous la conformité EUDR ?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Chaque lot est accompagné d'une <strong>cartographie GPS parcelle par parcelle</strong> de nos coopératives partenaires, d'un rapport de due diligence complet, et d'une déclaration de conformité EUDR. Nos fournisseurs sont audités annuellement par un tiers indépendant.
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq4">
+                <button class="faq-question" onclick="toggleFaq('faq4')">
+                    Quels sont vos délais de livraison ?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Pour le cacao : <strong>21 à 28 jours ouvrables</strong> de Douala à Anvers (transit maritime + dédouanement). Pour l'épicerie sèche export vers l'Afrique : <strong>25 à 35 jours</strong> selon la destination. Des délais express sont disponibles sur demande.
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq5">
+                <button class="faq-question" onclick="toggleFaq('faq5')">
+                    Quelles sont vos conditions de paiement ?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Pour les nouveaux clients : <strong>30% à la commande, 70% avant expédition</strong>. Pour les clients établis (après 3 commandes) : <strong>Lettre de Crédit ou virement 30 jours</strong>. Nous acceptons aussi les paiements par Transferwise pour les petits volumes.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     BLOG
+============================================ -->
+<section class="section blog-section" id="blog">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Actualités</span>
+            <h2 class="section-title">Dernières <span>Nouvelles</span></h2>
+            <p class="section-subtitle">Restez informé des tendances du marché cacao, des réglementations EUDR et des opportunités B2B.</p>
+        </div>
+
+        <div class="blog-grid reveal">
+            <div class="blog-card">
+                <div class="blog-img">
+                    <img src="https://images.unsplash.com/photo-1611068120813-eca5a19bab58?w=600&q=80" alt="EUDR 2026" loading="lazy">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-tag">Réglementation</span>
+                    <h3 class="blog-title">EUDR 2026 : Ce que les importateurs de cacao doivent savoir dès maintenant</h3>
+                    <p class="blog-excerpt">Le règlement européen sur la déforestation entre en vigueur en janvier 2026. Voici les 5 étapes pour être conforme avant l'échéance.</p>
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar" style="margin-right:4px;"></i>15 Jan 2025</span>
+                        <a href="#" class="blog-read-more">Lire la suite →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-img">
+                    <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Prix cacao 2025" loading="lazy">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-tag">Marché</span>
+                    <h3 class="blog-title">Prix du cacao 2025 : Analyse des tendances LM
+E et perspectives Q2</h3>
+                    <p class="blog-excerpt">Après les records historiques de 2024, le marché du cacao se stabilise. Notre analyse des facteurs climatiques, géopolitiques et de la demande européenne.</p>
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar" style="margin-right:4px;"></i>8 Jan 2025</span>
+                        <a href="#" class="blog-read-more">Lire la suite →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-img">
+                    <img src="https://images.unsplash.com/photo-1542223616-740d5dff7f56?w=600&q=80" alt="Commerce Afrique Europe" loading="lazy">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-tag">Opportunités</span>
+                    <h3 class="blog-title">Exportation épicerie sèche vers l'Afrique : les 5 marchés les plus porteurs en 2025</h3>
+                    <p class="blog-excerpt">Cameroun, Côte d'Ivoire, Sénégal, RDC, Gabon : notre analyse des opportunités d'exportation pour les PME européennes du secteur agroalimentaire.</p>
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar" style="margin-right:4px;"></i>2 Jan 2025</span>
+                        <a href="#" class="blog-read-more">Lire la suite →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+            <a href="#" class="btn btn-outline">
+                <i class="fas fa-newspaper"></i> Voir tous les articles
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+============================================ -->
+<section class="section section-alt" id="contact">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Parlons Business</span>
+            <h2 class="section-title">Demandez votre <span>devis gratuit</span></h2>
+            <p class="section-subtitle">Réponse garantie sous 48h. Toutes les demandes B2B sont traitées par notre équipe commerciale.</p>
+        </div>
+
+        <div class="contact-grid" style="display:grid; grid-template-columns:1fr 1.6fr; gap:48px; align-items:start; margin-top:48px;">
+
+            <!-- Infos de contact -->
+            <div class="reveal">
+                <div style="background:white; border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); margin-bottom:24px;">
+                    <h3 style="font-family:var(--font-title); font-size:1.1rem; font-weight:700; color:var(--dark); margin-bottom:24px;">Nos coordonnées</h3>
+                    <div style="display:flex; flex-direction:column; gap:18px;">
+                        <div style="display:flex; align-items:flex-start; gap:14px;">
+                            <div style="width:40px; height:40px; background:var(--cream); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div style="font-size:0.82rem; font-weight:700; color:var(--dark); margin-bottom:2px;">Siège social</div>
+                                <div style="font-size:0.78rem; color:var(--gray); line-height:1.6;">Bruxelles, Belgique<br>Union Européenne 🇪🇺</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:flex-start; gap:14px;">
+                            <div style="width:40px; height:40px; background:var(--cream); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div style="font-size:0.82rem; font-weight:700; color:var(--dark); margin-bottom:2px;">Email professionnel</div>
+                                <a href="mailto:contact@savanafood.be" style="font-size:0.78rem; color:var(--primary); text-decoration:none; display:block;">contact@savanafood.be</a>
+                                <a href="mailto:b2b@savanafood.be" style="font-size:0.78rem; color:var(--primary); text-decoration:none; display:block;">b2b@savanafood.be</a>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:flex-start; gap:14px;">
+                            <div style="width:40px; height:40px; background:var(--cream); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <div style="font-size:0.82rem; font-weight:700; color:var(--dark); margin-bottom:2px;">Téléphone & WhatsApp</div>
+                                <a href="tel:+3200000000" style="font-size:0.78rem; color:var(--primary); text-decoration:none;">+32 (0) 00 000 000</a>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:flex-start; gap:14px;">
+                            <div style="width:40px; height:40px; background:var(--cream); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <div style="font-size:0.82rem; font-weight:700; color:var(--dark); margin-bottom:2px;">Heures d'ouverture</div>
+                                <div style="font-size:0.78rem; color:var(--gray); line-height:1.6;">Lun–Ven : 09h00–18h00 (CET)<br>Urgences : WhatsApp 24/7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temps de réponse garanti -->
+                <div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:var(--radius-lg); padding:24px 28px; color:white;">
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                        <i class="fas fa-bolt" style="font-size:1.3rem; color:var(--accent-light);"></i>
+                        <strong style="font-size:0.92rem;">Réponse garantie sous 48h</strong>
+                    </div>
+                    <p style="font-size:0.78rem; color:rgba(255,255,255,0.75); line-height:1.65; margin:0;">Notre équipe commerciale traite chaque demande personnellement. Aucun formulaire ne reste sans réponse — c'est notre engagement.</p>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="reveal">
+                <form id="contactForm" onsubmit="submitForm(event)" style="background:white; border-radius:var(--radius-lg); padding:36px; border:1.5px solid var(--border);">
+                    <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div class="form-group">
+                            <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Prénom *</label>
+                            <input type="text" name="prenom" placeholder="Jean" required style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Nom *</label>
+                            <input type="text" name="nom" placeholder="Dupont" required style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+                        <div class="form-group">
+                            <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Email professionnel *</label>
+                            <input type="email" name="email" placeholder="jean@entreprise.com" required style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Entreprise *</label>
+                            <input type="text" name="entreprise" placeholder="Votre société" required style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+                        <div class="form-group">
+                            <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Pays</label>
+                            <input type="text" name="pays" placeholder="Belgique" style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Téléphone</label>
+                            <input type="tel" name="tel" placeholder="+32 000 000 000" style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:16px;">
+                        <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Type de demande *</label>
+                        <select name="type" required style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; background:white; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                            <option value="">Sélectionner</option>
+                            <option value="cacao">Import cacao Cameroun</option>
+                            <option value="cacao_bio">Import cacao Bio/Fairtrade</option>
+                            <option value="export_epicerie">Export produits secs vers Afrique</option>
+                            <option value="conseil_eudr">Conseil conformité EUDR</option>
+                            <option value="logistique">Services logistiques</option>
+                            <option value="partenariat">Partenariat commercial</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-top:16px;">
+                        <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Volume estimé (tonnes/an)</label>
+                        <select name="volume" style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; background:white; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                            <option value="">Sélectionner</option>
+                            <option value="<5">Moins de 5T</option>
+                            <option value="5-20">5 à 20T</option>
+                            <option value="20-100">20 à 100T</option>
+                            <option value="100-500">100 à 500T</option>
+                            <option value=">500">Plus de 500T</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-top:16px;">
+                        <label style="font-size:0.8rem; font-weight:600; color:var(--dark); display:block; margin-bottom:6px;">Message *</label>
+                        <textarea name="message" rows="5" placeholder="Décrivez votre projet, vos besoins en volumes, délais, qualité souhaitée..." required style="width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); transition:var(--transition); outline:none; resize:vertical; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+                    </div>
+
+                    <div style="display:flex; align-items:flex-start; gap:10px; margin-top:16px; margin-bottom:24px;">
+                        <input type="checkbox" id="rgpd" name="rgpd" required style="margin-top:3px; accent-color:var(--primary);">
+                        <label for="rgpd" style="font-size:0.76rem; color:var(--gray); line-height:1.6; cursor:pointer;">
+                            J'accepte que SAVANA FOOD traite mes données personnelles pour répondre à ma demande, conformément à notre <a href="#" style="color:var(--primary);">politique de confidentialité</a>. *
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px; font-size:0.92rem;">
+                        <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     NEWSLETTER
+============================================ -->
+<div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary)); padding:60px 0;">
+    <div class="container">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:32px;">
+            <div>
+                <h3 style="font-family:var(--font-title); font-size:1.5rem; font-weight:800; color:white; margin-bottom:8px;">Restez informé des marchés</h3>
+                <p style="font-size:0.85rem; color:rgba(255,255,255,0.7); margin:0;">Prix du cacao, alertes EUDR, opportunités B2B — directement dans votre boîte mail.</p>
+            </div>
+            <form onsubmit="subscribeNewsletter(event)" style="display:flex; gap:12px; flex-wrap:wrap;">
+                <input type="email" placeholder="votre@email.com" required
+                    style="padding:14px 20px; border-radius:50px; border:none; outline:none; font-size:0.85rem; font-family:var(--font-body); width:280px; max-width:100%;">
+                <button type="submit" class="btn" style="background:var(--accent); color:var(--dark); border-radius:50px; font-weight:700; padding:14px 28px; border:none; cursor:pointer; font-size:0.85rem; white-space:nowrap;">
+                    <i class="fas fa-bell"></i> S'abonner
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+<footer style="background:var(--primary-dark); padding:64px 0 0; color:rgba(255,255,255,0.75);">
+    <div class="container">
+        <div class="footer-grid" style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; padding-bottom:48px;">
+
+            <!-- Brand -->
+            <div>
+                <div style="font-family:var(--font-title); font-size:1.5rem; font-weight:800; color:white; margin-bottom:16px;">
+                    SAVANA <span style="color:var(--accent);">FOOD</span>
+                </div>
+                <p style="font-size:0.8rem; line-height:1.8; margin-bottom:24px; color:rgba(255,255,255,0.55);">
+                    PME belge spécialisée dans l'import de cacao camerounais Premium et l'export d'épicerie sèche européenne vers l'Afrique subsaharienne. Commerce B2B équitable et certifié.
+                </p>
+                <div style="display:flex; gap:12px; margin-bottom:24px;">
+                    <a href="https://linkedin.com" target="_blank" style="width:38px; height:38px; background:rgba(255,255,255,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.6); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.background='var(--primary)'; this.style.color='white'" onmouseleave="this.style.background='rgba(255,255,255,0.08)'; this.style.color='rgba(255,255,255,0.6)'">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://wa.me/32489000000" target="_blank" style="width:38px; height:38px; background:rgba(255,255,255,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.6); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.background='#25D366'; this.style.color='white'" onmouseleave="this.style.background='rgba(255,255,255,0.08)'; this.style.color='rgba(255,255,255,0.6)'">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:contact@savanafood.be" style="width:38px; height:38px; background:rgba(255,255,255,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.6); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.background='var(--primary)'; this.style.color='white'" onmouseleave="this.style.background='rgba(255,255,255,0.08)'; this.style.color='rgba(255,255,255,0.6)'">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                <div style="display:flex; gap:8px; font-size:1.4rem;">🇧🇪 🇨🇲 🇨🇮 🇸🇳 🇬🇦</div>
+            </div>
+
+            <!-- Liens rapides -->
+            <div>
+                <h4 style="color:white; font-size:0.88rem; font-weight:700; margin-bottom:20px; text-transform:uppercase; letter-spacing:1px;">Navigation</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+                    <li><a href="#accueil"   style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Accueil</a></li>
+                    <li><a href="#services"  style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Services</a></li>
+                    <li><a href="#produits"  style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Produits</a></li>
+                    <li><a href="#processus" style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Processus</a></li>
+                    <li><a href="#about"     style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">À propos</a></li>
+                    <li><a href="#blog"      style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Actualités</a></li>
+                    <li><a href="#contact"   style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Produits -->
+            <div>
+                <h4 style="color:white; font-size:0.88rem; font-weight:700; margin-bottom:20px; text-transform:uppercase; letter-spacing:1px;">Produits</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+                    <li><a href="#produits" style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Cacao Grade 1</a></li>
+                    <li><a href="#produits" style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Cacao Bio</a></li>
+                    <li><a href="#produits" style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Cacao Fairtrade</a></li>
+                    <li><a href="#produits" style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Épicerie Sèche</a></li>
+                    <li><a href="#produits" style="color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.82rem; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.55)'">Conserves & Condiments</a></li>
+                    <li><a href="#" onclick="openModal('catalogueModal'); return false;" style="color:var(--accent); text-decoration:none; font-size:0.82rem; font-weight:600;">📄 Catalogue PDF</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact rapide -->
+            <div>
+                <h4 style="color:white; font-size:0.88rem; font-weight:700; margin-bottom:20px; text-transform:uppercase; letter-spacing:1px;">Contact</h4>
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div style="display:flex; align-items:flex-start; gap:10px;">
+                        <i class="fas fa-map-marker-alt" style="color:var(--accent); margin-top:3px; font-size:0.82rem; flex-shrink:0;"></i>
+                        <span style="font-size:0.78rem; color:rgba(255,255,255,0.55); line-height:1.6;">Bruxelles, Belgique</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-envelope" style="color:var(--accent); font-size:0.82rem; flex-shrink:0;"></i>
+                        <a href="mailto:contact@savanafood.be" style="font-size:0.78rem; color:rgba(255,255,255,0.55); text-decoration:none;">contact@savanafood.be</a>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-phone" style="color:var(--accent); font-size:0.82rem; flex-shrink:0;"></i>
+                        <a href="tel:+3200000000" style="font-size:0.78rem; color:rgba(255,255,255,0.55); text-decoration:none;">+32 (0) 00 000 000</a>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fab fa-whatsapp" style="color:#25D366; font-size:0.88rem; flex-shrink:0;"></i>
+                        <a href="https://wa.me/32489000000" target="_blank" style="font-size:0.78rem; color:rgba(255,255,255,0.55); text-decoration:none;">WhatsApp B2B 24/7</a>
+                    </div>
+                </div>
+
+                <div style="margin-top:24px; padding:16px; background:rgba(255,255,255,0.06); border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+                    <div style="font-size:0.76rem; color:rgba(255,255,255,0.5); margin-bottom:6px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">N° BCE Belgique</div>
+                    <div style="font-size:0.82rem; color:rgba(255,255,255,0.7); font-weight:600;">BE 0000.000.000</div>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid rgba(255,255,255,0.08); margin:0;">
+
+        <div style="padding:24px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div style="font-size:0.78rem; color:rgba(255,255,255,0.4);">
+                © 2025 <a href="#" style="color:var(--accent); text-decoration:none;">SAVANA FOOD</a> — Tous droits réservés. PME belge enregistrée à la BCE.
+            </div>
+            <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                <a href="#" style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Mentions légales</a>
+                <a href="#" style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Politique de confidentialité</a>
+                <a href="#" style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Conditions générales</a>
+                <a href="#" style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-decoration:none; transition:var(--transition);" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================
+     MODAL CATALOGUE
+============================================ -->
+<div id="catalogueModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99000; align-items:center; justify-content:center; padding:20px; backdrop-filter:blur(6px);">
+    <div style="background:white; border-radius:var(--radius-lg); padding:40px; max-width:480px; width:100%; position:relative; animation:modalIn 0.3s ease;">
+        <button onclick="closeModal('catalogueModal')" style="position:absolute; top:16px; right:16px; background:var(--gray-light); border:none; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; color:var(--gray); display:flex; align-items:center; justify-content:center;">✕</button>
+
+        <div style="text-align:center; margin-bottom:28px;">
+            <div style="width:64px; height:64px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:16px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:1.6rem; color:white;">
+                <i class="fas fa-file-pdf"></i>
+            </div>
+            <h3 style="font-family:var(--font-title); font-size:1.3rem; font-weight:800; color:var(--dark); margin-bottom:8px;">Catalogue Produits 2025</h3>
+            <p style="font-size:0.82rem; color:var(--gray);">Recevez notre catalogue complet : fiches produits cacao, épicerie sèche, tarifs et conditions.</p>
+        </div>
+
+        <form onsubmit="downloadCatalogue(event)">
+            <input type="text" placeholder="Votre nom" required
+                style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); outline:none; margin-bottom:12px; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+            <input type="email" placeholder="Email professionnel" required
+                style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); outline:none; margin-bottom:12px; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+            <input type="text" placeholder="Société" required
+                style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:10px; font-size:0.85rem; font-family:var(--font-body); outline:none; margin-bottom:20px; box-sizing:border-box;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px;">
+                <i class="fas fa-download"></i> Recevoir le catalogue
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================
+     COOKIE BANNER
+============================================ -->
+<div id="cookieBanner" style="display:none; position:fixed; bottom:24px; left:24px; right:24px; max-width:520px; background:var(--primary-dark); border-radius:var(--radius); padding:24px 28px; z-index:9999; box-shadow:var(--shadow-lg); border:1px solid rgba(255,255,255,0.1);">
+    <p style="font-size:0.8rem; color:rgba(255,255,255,0.75); margin-bottom:16px; line-height:1.65;">
+        🍪 Nous utilisons des cookies pour améliorer votre expérience. En continuant, vous acceptez notre <a href="#" style="color:var(--accent);">politique de cookies</a>.
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="acceptCookies()" style="padding:10px 22px; background:var(--accent); color:var(--dark); border:none; border-radius:50px; cursor:pointer; font-size:0.82rem; font-weight:700; transition:var(--transition);">
+            Accepter tout
+        </button>
+        <button onclick="declineCookies()" style="padding:10px 22px; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); border-radius:50px; cursor:pointer; font-size:0.82rem; font-weight:600; transition:var(--transition);">
+            Refuser
+        </button>
+    </div>
+</div>
+
+<!-- ============================================
+     WHATSAPP FLOATING
+============================================ -->
+<a href="https://wa.me/32489000000?text=Bonjour%20SAVANA%20FOOD%2C%20je%20souhaite%20un%20devis%20pour%20..."
+   target="_blank" rel="noopener"
+   id="whatsappBtn"
+   style="position:fixed; bottom:90px; right:28px; width:56px; height:56px; background:#25D366; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.45); z-index:8500; transition:var(--transition); animation:pulse 2.5s infinite;"
+   title="Contacter via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ============================================
+     BACK TO TOP
+============================================ -->
+<button id="backToTop" onclick="scrollToTop()"
+    style="position:fixed; bottom:28px; right:28px; width:50px; height:50px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; border:none; border-radius:50%; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(139,69,19,0.4); z-index:8500; opacity:0; pointer-events:none; transition:var(--transition);"
+    aria-label="Retour en haut">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<style>
+@keyframes modalIn {
+    from { opacity:0; transform:scale(0.92) translateY(20px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+}
+@keyframes pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50%      { box-shadow: 0 4px 36px rgba(37,211,102,0.75); }
+}
+</style>
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script>
+'use strict';
+
+/* ---- Loader ---- */
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    if (!loader) return;
+    setTimeout(() => {
+        loader.classList.add('hidden');
+        setTimeout(() => loader.remove(), 600);
+    }, 1800);
+});
+
+/* ---- Mobile Menu ---- */
+function toggleMobile() {
+    const menu    = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    const burger  = document.getElementById('hamburger');
+    const isOpen  = menu.classList.contains('open');
+
+    menu.classList.toggle('open', !isOpen);
+    overlay.classList.toggle('open', !isOpen);
+    burger.classList.toggle('open', !isOpen);
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+
+/* ---- Navbar scroll ---- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (!navbar) return;
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+
+    // Back to top
+    const btn = document.getElementById('backToTop');
+    if (btn) {
+        const show = window.scrollY > 400;
+        btn.style.opacity        = show ? '1' : '0';
+        btn.style.pointerEvents  = show ? 'auto' : 'none';
+    }
+}, { passive: true });
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---- Tabs ---- */
+function switchTab(name, clickedBtn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const tab = document.getElementById('tab-' + name);
+    if (tab) tab.classList.add('active');
+    if (clickedBtn) clickedBtn.classList.add('active');
+}
+
+/* ---- FAQ ---- */
+function toggleFaq(id) {
+    const item   = document.getElementById(id);
+    if (!item) return;
+    const answer = item.querySelector('.faq-answer');
+    const icon   = item.querySelector('.faq-icon');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(fi => {
+        fi.classList.remove('open');
+        const a = fi.querySelector('.faq-answer');
+        const i = fi.querySelector('.faq-icon');
+        if (a) { a.style.maxHeight = '0'; a.style.padding = '0 24px'; }
+        if (i) i.textContent = '+';
+    });
+
+    if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+        answer.style.padding   = '16px 24px 22px';
+        icon.textContent       = '−';
+    }
+}
+
+/* ---- Modals ---- */
+function openModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+// Close modal on backdrop click
+document.querySelectorAll('[id$="Modal"]').forEach(modal => {
+    modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal(modal.id);
+    });
+});
+
+// Close on Escape key
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        document.querySelectorAll('[id$="Modal"]').forEach(m => {
+            if (m.style.display === 'flex') closeModal(m.id);
+        });
+    }
+});
+
+/* ---- Toast ---- */
+function showToast(msg, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.style.cssText = `
+        background:${type === 'success' ? '#10B981' : type === 'error' ? '#EF4444' : 'var(--primary)'};
+        color:white; padding:14px 20px; border-radius:10px; font-size:0.85rem;
+        font-weight:500; box-shadow:var(--shadow); animation:fadeInUp 0.35s ease;
+        display:flex; align-items:center; gap:10px; min-width:260px;
+    `;
+    toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : 'info-circle'}"></i><span>${msg}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 3500);
+}
+
+/* ---- Contact Form ---- */
+function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    if (!btn) return;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
+        btn.style.background = '#10B981';
+        showToast('✅ Votre demande a bien été envoyée. Nous vous répondrons sous 48h.', 'success');
+        e.target.reset();
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer ma demande';
+            btn.style.background = '';
+            btn.disabled = false;
+        }, 4000);
+    }, 1800);
+}
+
+/* ---- Newsletter ---- */
+function subscribeNewsletter(e) {
+    e.preventDefault();
+    const btn   = e.target.querySelector('button');
+    const input = e.target.querySelector('input');
+    btn.innerHTML = '<i class="fas fa-check"></i> Abonné !';
+    btn.style.background = '#10B981';
+    input.value = '';
+    showToast('📩 Vous êtes maintenant abonné à nos alertes marché !', 'success');
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-bell"></i> S\'abonner';
+        btn.style.background = '';
+    }, 3500);
+}
+
+/* ---- Catalogue Modal ---- */
+function downloadCatalogue(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Préparation...';
+    btn.disabled = true;
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check"></i> Catalogue envoyé !';
+        btn.style.background = '#10B981';
+        showToast('📄 Le catalogue a été envoyé à votre adresse email !', 'success');
+        setTimeout(() => {
+            closeModal('catalogueModal');
+            btn.innerHTML = '<i class="fas fa-download"></i> Recevoir le catalogue';
+            btn.style.background = '';
+            btn.disabled = false;
+            e.target.reset();
+        }, 2200);
+    }, 1500);
+}
+
+/* ---- Counters ---- */
+function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current).toLocaleString('fr-FR');
+    }, 16);
+}
+
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+            entry.target.classList.add('counted');
+            animateCounter(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+/* ---- Reveal on scroll ---- */
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ---- Hero Slides ---- */
+let currentSlide = 0;
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroDots   = document.querySelectorAll('.hero-dot');
+
+function goToSlide(index) {
+    heroSlides.forEach(s => s.classList.remove('active'));
+    heroDots.forEach(d => d.classList.remove('active'));
+    currentSlide = (index + heroSlides.length) % heroSlides.length;
+    if (heroSlides[currentSlide]) heroSlides[currentSlide].classList.add('active');
+    if (heroDots[currentSlide])   heroDots[currentSlide].classList.add('active');
+}
+
+let heroAutoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+/* ---- Typing Effect ---- */
+const typingTexts = ['Cacao Camerounais', 'Produits Bio Certifiés', 'Commerce Équitable', 'Qualité Premium'];
+let typingIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typingEl = document.getElementById('typingText');
+
+function typeEffect() {
+    if (!typingEl) return;
+    const current = typingTexts[typingIndex];
+    typingEl.textContent = isDeleting
+        ? current.substring(0, charIndex - 1)
+        : current.substring(0, charIndex + 1);
+
+    isDeleting ? charIndex-- : charIndex++;
+
+    if (!isDeleting && charIndex === current.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 2200);
+        return;
+    }
+    if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        typingIndex = (typingIndex + 1) % typingTexts.length;
+    }
+    setTimeout(typeEffect, isDeleting ? 55 : 95);
+}
+typeEffect();
+
+/* ---- Active Nav on scroll ---- */
+const navLinks = document.querySelectorAll('.nav-links .nav-link');
+window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+}, { passive: true });
+
+/* ---- Particles ---- */
+function createParticle() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const p = document.createElement('div');
+    p.style.cssText = `
+        position:absolute; pointer-events:none; border-radius:50%;
+        width:${Math.random() * 5 + 2}px; height:${Math.random() * 5 + 2}px;
+        background:rgba(255,255,255,${Math.random() * 0.25 + 0.05});
+        left:${Math.random() * 100}%; top:${Math.random() * 100}%;
+        animation:float ${Math.random() * 4 + 3}s ease-in-out infinite;
+        animation-delay:${Math.random() * 2}s;
+    `;
+    hero.appendChild(p);
+    setTimeout(() => p.remove(), 8000);
+}
+setInterval(createParticle, 900);
+
+/* ---- Cookie Banner ---- */
+if (!localStorage.getItem('cookieConsent')) {
+    setTimeout(() => {
+        const banner = document.getElementById('cookieBanner');
+        if (banner) banner.style.display = 'block';
+    }, 2500);
+}
+
+function acceptCookies() {
+    localStorage.setItem('cookieConsent', 'accepted');
+    const banner = document.getElementById('cookieBanner');
+    if (banner) { banner.style.opacity = '0'; setTimeout(() => banner.remove(), 400); }
+    showToast('🍪 Préférences cookies enregistrées.', 'info');
+}
+
+function declineCookies() {
+    localStorage.setItem('cookieConsent', 'declined');
+    const banner = document.getElementById('cookieBanner');
+    if (banner) { banner.style.opacity = '0'; setTimeout(() => banner.remove(), 400); }
+}
+
+console.log('%c🌿 SAVANA FOOD', 'color:#8B4513; font-size:22px; font-weight:900;');
+console.log('%cCommerce B2B Afrique–Europe | contact@savanafood.be', 'color:#C8A96E; font-size:12px;');
+</script>
+
+</body>
+</html>
